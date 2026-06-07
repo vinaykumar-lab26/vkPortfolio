@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vinay Kumar Thoutam — Software Engineer</title>
+<meta name="description" content="Java backend engineer with 3+ years building scalable APIs, microservices, and PIAM systems with Spring Boot, Flowable BPM, and 40+ PACS / IAM integrations. Hyderabad, India." />
+<meta name="author" content="Vinay Kumar Thoutam" />
+<meta name="keywords" content="Vinay Kumar Thoutam, Software Engineer, Java Developer, Spring Boot, Microservices, Backend Engineer, PIAM, Flowable BPM, PACS Integration, Hyderabad" />
+<meta property="og:title" content="Vinay Kumar Thoutam — Software Engineer" />
+<meta property="og:description" content="Java backend engineer specializing in scalable APIs, microservices, and PIAM integrations." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<!-- Tailwind (Play CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: "#0a0a0a",
+          surface: "#141414",
+          elevated: "#1c1c1c",
+          border: "#262626",
+          text: {
+            primary: "#f5f1e8",
+            secondary: "#a3a097",
+            muted: "#6b6b66",
+          },
+          accent: {
+            DEFAULT: "#d4a574",
+            bright: "#e8b988",
+            dim: "#9c7a55",
+          },
+        },
+        fontFamily: {
+          serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
+          sans: ['"DM Sans"', "ui-sans-serif", "system-ui"],
+          mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        },
+        letterSpacing: {
+          tightest: "-0.04em",
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --grain: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #0a0a0a;
+    color: #f5f1e8;
+    font-feature-settings: "ss01", "ss02";
+    overflow-x: hidden;
+    margin: 0;
+    font-family: '"DM Sans"', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: var(--grain);
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
+  }
+
+  ::selection {
+    background: #d4a574;
+    color: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+
+  .accent-glow { text-shadow: 0 0 30px rgba(212, 165, 116, 0.3); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-track { animation: marquee 40s linear infinite; }
+
+  .link-underline { position: relative; display: inline-block; }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .eyebrow {
+    font-family: '"JetBrains Mono"', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #d4a574;
+  }
+
+  /* Scroll-reveal (replaces framer-motion) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee-track { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="font-sans">
+<main class="relative">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <span aria-hidden="true" class="font-serif text-xl tracking-tightest opacity-0 select-none">.</span>
+      <ul class="hidden md:flex items-center gap-8 text-sm text-text-secondary">
+        <li><a href="#about" class="link-underline hover:text-text-primary transition-colors">About</a></li>
+        <li><a href="#experience" class="link-underline hover:text-text-primary transition-colors">Work</a></li>
+        <li><a href="#projects" class="link-underline hover:text-text-primary transition-colors">Projects</a></li>
+        <li><a href="#skills" class="link-underline hover:text-text-primary transition-colors">Skills</a></li>
+        <li><a href="#contact" class="link-underline hover:text-text-primary transition-colors">Contact</a></li>
+      </ul>
+      <a href="mailto:vinaykumar.thoutam6@gmail.com"
+         class="hidden md:inline-flex items-center gap-2 border border-border hover:border-accent hover:text-accent text-sm px-4 py-2 rounded-full transition-all">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Available for work
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" class="relative min-h-screen flex flex-col justify-center px-6 md:px-10 pt-32 pb-20 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-accent/10 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 -left-40 w-[400px] h-[400px] rounded-full bg-accent/5 blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto w-full relative z-10">
+      <div class="reveal flex items-center gap-3 mb-8 text-text-secondary">
+        <span class="eyebrow">Portfolio / 2026</span>
+        <span class="h-px w-12 bg-border"></span>
+        <span class="flex items-center gap-2 text-sm font-mono">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+          Hyderabad, India
+        </span>
+      </div>
+
+      <h1 class="reveal font-serif text-[clamp(3.5rem,11vw,10rem)] leading-[0.92] tracking-tightest mb-2" style="--reveal-delay:0.15s">
+        Vinay Kumar
+        <br />
+        <span class="italic text-accent accent-glow">Thoutam</span>
+      </h1>
+
+      <div class="reveal max-w-2xl mt-10" style="--reveal-delay:0.3s">
+        <p class="text-text-secondary text-lg md:text-xl leading-relaxed">
+          Software Engineer crafting
+          <span class="text-text-primary">scalable backend systems</span>
+          with Java, Spring Boot, and microservices. Currently shipping
+          secure APIs for visitor management and
+          <span class="text-text-primary">PIAM platforms</span> at Splan —
+          trusted in production by NASA, Mercedes-Benz, and Siemens
+          Healthineers, with 3+ years of turning complex requirements into
+          production-grade services.
+        </p>
+      </div>
+
+      <div class="reveal flex flex-wrap gap-4 mt-12" style="--reveal-delay:0.45s">
+        <a href="#contact" class="group inline-flex items-center gap-2 bg-accent text-bg font-medium px-6 py-3 rounded-full hover:bg-accent-bright transition-all">
+          Get in touch
+          <svg class="w-4 h-4 group-hover:rotate-45 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+        <a href="#projects" class="inline-flex items-center gap-2 border border-border hover:border-accent text-text-primary px-6 py-3 rounded-full transition-all">
+          View work
+        </a>
+      </div>
+
+      <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-10 border-t border-border/60" style="--reveal-delay:0.7s">
+        <div>
+          <div class="font-serif text-4xl md:text-5xl text-accent">3+</div>
+          <div class="text-text-secondary text-sm mt-2 font-mono uppercase tracking-wider">Years building backends</div>
+        </div>
+        <div>
+          <div class="font-serif text-4xl md:text-5xl text-accent">40+</div>
+          <div class="text-text-secondary text-sm mt-2 font-mono uppercase tracking-wider">PACS / IAM connectors</div>
+        </div>
+        <div>
+          <div class="font-serif text-4xl md:text-5xl text-accent">PIAM</div>
+          <div class="text-text-secondary text-sm mt-2 font-mono uppercase tracking-wider">Domain focus</div>
+        </div>
+        <div>
+          <div class="font-serif text-4xl md:text-5xl text-accent">AI</div>
+          <div class="text-text-secondary text-sm mt-2 font-mono uppercase tracking-wider">Tools in workflow</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-text-muted text-xs font-mono uppercase tracking-widest hidden md:block">
+      Scroll ↓
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" class="relative px-6 md:px-10 py-32 border-t border-border/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal mb-16">
+        <div class="eyebrow mb-4">01 — About</div>
+        <h2 class="font-serif text-5xl md:text-7xl tracking-tightest leading-none">
+          Backend by craft,
+          <br />
+          <span class="italic text-text-secondary">curious by nature.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+        <div class="reveal md:col-span-7 space-y-6 text-lg text-text-secondary leading-relaxed" style="--reveal-delay:0.1s">
+          <p>
+            I'm a Java software engineer based in Hyderabad with a specialty in
+            building the quiet, reliable systems that companies run on — the
+            kind of services that handle thousands of requests without anyone
+            noticing they're there.
+          </p>
+          <p>
+            For the past two and a half years at
+            <span class="text-text-primary">Splan Inc</span>, I've been deep in
+            the world of Physical Identity &amp; Access Management (PIAM) —
+            designing secure REST APIs, modelling hire-to-retire identity
+            workflows on Flowable BPM, and owning a connector framework that
+            provisions identities into 40+ third-party systems (Lenel, Genetec,
+            ProWatch, CCURE, OpenPath, Azure AD, EverBridge). The work is in
+            production at <span class="text-text-primary">NASA</span>,
+            <span class="text-text-primary">Mercedes-Benz</span>,
+            <span class="text-text-primary">Siemens Healthineers</span>, and
+            <span class="text-text-primary">Pace University</span>.
+          </p>
+          <p>
+            Before Splan, I cut my teeth as an Associate Software Engineer at
+            <span class="text-text-primary">TestYantra Software Solutions</span>
+            in Bengaluru — building Spring Boot + Hibernate features on a
+            hotel-reservation platform, where I learned to respect concurrency
+            control the hard way.
+          </p>
+          <p>
+            Lately I'm most excited about
+            <span class="text-accent">pairing AI tools with traditional engineering</span>
+            — using OpenAI APIs, Claude, Claude Code, Cursor, and Bolt to debug
+            faster, refactor with confidence, and surface security insights I'd
+            miss alone. It feels like a real shift, and I want to be part of
+            building it well.
+          </p>
+        </div>
+
+        <div class="reveal md:col-span-5 md:pl-10 md:border-l border-border/60" style="--reveal-delay:0.25s">
+          <div class="space-y-8">
+            <div>
+              <div class="eyebrow mb-3">Currently</div>
+              <p class="text-text-primary">Software Engineer at Splan Inc</p>
+              <p class="text-text-muted text-sm font-mono mt-1">Hyderabad · 2023 — Present</p>
+            </div>
+            <div>
+              <div class="eyebrow mb-3">Education</div>
+              <p class="text-text-primary">B.Tech, Engineering</p>
+              <p class="text-text-muted text-sm font-mono mt-1">Aurora Engineering College, Warangal</p>
+            </div>
+            <div>
+              <div class="eyebrow mb-3">Languages</div>
+              <p class="text-text-primary">English · Telugu</p>
+            </div>
+            <div>
+              <div class="eyebrow mb-3">Open to</div>
+              <p class="text-text-primary">Backend / Full-stack roles · Remote or Hyderabad</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience" class="relative px-6 md:px-10 py-32 border-t border-border/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal mb-20">
+        <div class="eyebrow mb-4">02 — Experience</div>
+        <h2 class="font-serif text-5xl md:text-7xl tracking-tightest leading-none">
+          Where I've
+          <br />
+          <span class="italic text-accent">shipped.</span>
+        </h2>
+      </div>
+
+      <div class="space-y-20 md:space-y-24">
+
+        <!-- Job 1 -->
+        <article class="reveal grid md:grid-cols-12 gap-8 md:gap-12 group">
+          <div class="md:col-span-4">
+            <div class="font-mono text-xs text-text-muted uppercase tracking-widest mb-3">Aug 2023 — Present</div>
+            <h3 class="font-serif text-3xl md:text-4xl text-text-primary leading-tight">Splan Inc</h3>
+            <div class="text-text-secondary mt-2">Hyderabad, India</div>
+            <div class="inline-flex items-center gap-2 mt-4 text-xs font-mono text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Currently here
+            </div>
+          </div>
+          <div class="md:col-span-8 md:border-l border-border/60 md:pl-12">
+            <div class="text-accent font-mono text-xs uppercase tracking-widest mb-2">Software Engineer</div>
+            <p class="text-xl md:text-2xl font-serif italic text-text-primary leading-snug mb-6">
+              Building backend systems for PIAM, visitor management, contractor /
+              vendor, and mustering at scale — trusted in production by NASA,
+              Mercedes-Benz, Siemens Healthineers, and Pace University.
+            </p>
+            <ul class="space-y-3 text-text-secondary mb-8">
+              <li class="flex gap-3 leading-relaxed"><span class="text-accent shrink-0 mt-2"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><span>Designed REST APIs and Flowable BPM workflows for hire-to-retire identity lifecycle — onboarding, access requests, multi-stage approvals, badge provisioning, and recurring access recertification campaigns.</span></li>
+              <li class="flex gap-3 leading-relaxed"><span class="text-accent shrink-0 mt-2"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><span>Built and maintain a connector-based provisioning framework integrating with 40+ third-party systems — Lenel, Genetec, ProWatch, CCURE, OpenPath, Azure AD, EverBridge, WiFi, and background-check vendors.</span></li>
+              <li class="flex gap-3 leading-relaxed"><span class="text-accent shrink-0 mt-2"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><span>Shipped the employee audit pipeline (Hibernate event listeners + deferred name resolution) powering a real-time, audit-grade timeline for every change to an employee profile.</span></li>
+              <li class="flex gap-3 leading-relaxed"><span class="text-accent shrink-0 mt-2"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><span>Wrote comprehensive unit and integration tests under agile sprints and dot-release cadence — keeping reliability tight and shipping predictable.</span></li>
+              <li class="flex gap-3 leading-relaxed"><span class="text-accent shrink-0 mt-2"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><span>Integrated AI tools (OpenAI APIs, Claude, Claude Code, Cursor, Bolt) into daily workflow — code review, log triage, exception ranking, and security-aware refactoring across Spring Boot services.</span></li>
+            </ul>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Java</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Spring Boot</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Spring 6</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Hibernate / JPA</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Flowable BPM</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">REST</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Microservices</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">MySQL</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">PACS Integration</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Job 2 -->
+        <article class="reveal grid md:grid-cols-12 gap-8 md:gap-12 group" style="--reveal-delay:0.1s">
+          <div class="md:col-span-4">
+            <div class="font-mono text-xs text-text-muted uppercase tracking-widest mb-3">Sep 2022 — Apr 2023</div>
+            <h3 class="font-serif text-3xl md:text-4xl text-text-primary leading-tight">TestYantra Software Solutions</h3>
+            <div class="text-text-secondary mt-2">Bengaluru, India</div>
+          </div>
+          <div class="md:col-span-8 md:border-l border-border/60 md:pl-12">
+            <div class="text-accent font-mono text-xs uppercase tracking-widest mb-2">Associate Software Engineer</div>
+            <p class="text-xl md:text-2xl font-serif italic text-text-primary leading-snug mb-6">
+              Started my professional career building Java backend features on a
+              Spring Boot + Hibernate stack across reservation and hospitality
+              projects.
+            </p>
+            <ul class="space-y-3 text-text-secondary mb-8">
+              <li class="flex gap-3 leading-relaxed"><span class="text-accent shrink-0 mt-2"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><span>Built Java backend features under senior-engineer mentorship across hospitality and reservation delivery projects.</span></li>
+              <li class="flex gap-3 leading-relaxed"><span class="text-accent shrink-0 mt-2"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><span>Wrote REST endpoints, Hibernate / JPA persistence, and JUnit-based unit tests as part of the delivery team.</span></li>
+              <li class="flex gap-3 leading-relaxed"><span class="text-accent shrink-0 mt-2"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span><span>Strengthened production-engineering fundamentals — code review, Agile delivery, SQL-driven service design, and Git-based workflows.</span></li>
+            </ul>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Java</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Spring Boot</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">Hibernate</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">SQL</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">REST</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-elevated border border-border text-text-secondary">JUnit</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects" class="relative px-6 md:px-10 py-32 border-t border-border/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <div class="eyebrow mb-4">03 — Selected work</div>
+          <h2 class="font-serif text-5xl md:text-7xl tracking-tightest leading-none">
+            Projects &amp;
+            <br />
+            <span class="italic text-accent">systems built.</span>
+          </h2>
+        </div>
+        <p class="text-text-secondary max-w-sm">
+          A snapshot of what I've shipped — production backends and integration
+          platforms running at enterprise scale.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Project 1 -->
+        <div class="reveal group relative overflow-hidden rounded-2xl border border-border bg-surface p-8 md:p-10 hover:border-accent/50 transition-all duration-500">
+          <div class="absolute inset-0 bg-gradient-to-br from-amber-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-12 h-12 rounded-xl bg-elevated border border-border flex items-center justify-center text-accent group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <svg class="w-5 h-5 text-text-muted group-hover:text-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-3">Splan · Production</div>
+            <h3 class="font-serif text-3xl md:text-4xl tracking-tightest mb-4 text-text-primary">PIAM — Employee Identity Lifecycle</h3>
+            <p class="text-text-secondary leading-relaxed mb-8">
+              Enterprise PIAM platform automating hire-to-retire identity
+              operations — self-service access requests, multi-stage approvals
+              on Flowable BPM, badge provisioning, and recurring access
+              recertification campaigns wired into 40+ PACS connectors.
+              Token-based approval deep-links, SLA breach tracking, and approver
+              notifications keep email-driven manager workflows on time.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Java</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Spring Boot</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Flowable BPM</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Hibernate / JPA</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">MySQL</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">PACS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="reveal group relative overflow-hidden rounded-2xl border border-border bg-surface p-8 md:p-10 hover:border-accent/50 transition-all duration-500" style="--reveal-delay:0.08s">
+          <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-12 h-12 rounded-xl bg-elevated border border-border flex items-center justify-center text-accent group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+              </div>
+              <svg class="w-5 h-5 text-text-muted group-hover:text-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-3">Splan · Production</div>
+            <h3 class="font-serif text-3xl md:text-4xl tracking-tightest mb-4 text-text-primary">Visitor Management — Integrations &amp; Provisioning</h3>
+            <p class="text-text-secondary leading-relaxed mb-8">
+              Cloud-native VMS with pre-registration, check-in / check-out, and a
+              connector framework that synchronises visitor and employee identity
+              with 40+ third-party systems — Lenel, Genetec, ProWatch, CCURE,
+              OpenPath, Azure AD, EverBridge, WiFi, and background-check vendors.
+              Async provisioning with end-to-end status tracking.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Java</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Spring Boot</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Microservices</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">REST</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Async</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="reveal group relative overflow-hidden rounded-2xl border border-border bg-surface p-8 md:p-10 hover:border-accent/50 transition-all duration-500" style="--reveal-delay:0.16s">
+          <div class="absolute inset-0 bg-gradient-to-br from-rose-500/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-12 h-12 rounded-xl bg-elevated border border-border flex items-center justify-center text-accent group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/></svg>
+              </div>
+              <svg class="w-5 h-5 text-text-muted group-hover:text-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-3">Splan · Production</div>
+            <h3 class="font-serif text-3xl md:text-4xl tracking-tightest mb-4 text-text-primary">Mustering — Emergency Response</h3>
+            <p class="text-text-secondary leading-relaxed mb-8">
+              Real-time emergency mustering module — incident-based roll calls,
+              zone-level tracking of visitors and employees, badge-event-driven
+              safe-zone updates, and kiosk + web APIs to initiate and run an
+              evacuation incident end-to-end. Designed for accuracy under
+              pressure during fire drills and live emergencies.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Java</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Spring Boot</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">REST</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Event-driven</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Real-time</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">PACS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="reveal group relative overflow-hidden rounded-2xl border border-border bg-surface p-8 md:p-10 hover:border-accent/50 transition-all duration-500" style="--reveal-delay:0.24s">
+          <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-12 h-12 rounded-xl bg-elevated border border-border flex items-center justify-center text-accent group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <svg class="w-5 h-5 text-text-muted group-hover:text-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-3">Splan · Production</div>
+            <h3 class="font-serif text-3xl md:text-4xl tracking-tightest mb-4 text-text-primary">Contractor &amp; Vendor Access Management</h3>
+            <p class="text-text-secondary leading-relaxed mb-8">
+              PIAM-integrated module for third-party access — hierarchical vendor
+              relationships, contract-date enforcement, coordinator-based access
+              control, and a vendor-coordinator portal that lets external leads
+              submit access requests without admin intervention. Time-bound
+              contracts auto-expire and de-provision; periodic contractor reviews
+              plug into the certification engine.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Java</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Spring Boot</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Flowable BPM</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Hibernate / JPA</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Workflows</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="reveal group relative overflow-hidden rounded-2xl border border-border bg-surface p-8 md:p-10 hover:border-accent/50 transition-all duration-500" style="--reveal-delay:0.32s">
+          <div class="absolute inset-0 bg-gradient-to-br from-sky-500/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-8">
+              <div class="w-12 h-12 rounded-xl bg-elevated border border-border flex items-center justify-center text-accent group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
+              </div>
+              <svg class="w-5 h-5 text-text-muted group-hover:text-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-3">TestYantra Software Solutions · Shipped</div>
+            <h3 class="font-serif text-3xl md:text-4xl tracking-tightest mb-4 text-text-primary">Hotel Reservation Platform Backend</h3>
+            <p class="text-text-secondary leading-relaxed mb-8">
+              End-to-end reservation platform on Spring Boot + Hibernate handling
+              search, booking, cancellation, room inventory, and monthly occupancy
+              analytics. Hardened transactional boundaries to prevent overbooking
+              under concurrent load and built admin reporting endpoints for
+              property staff.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Spring Boot</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Hibernate</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">SQL</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">REST</span>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-bg/50 border border-border text-text-secondary">Transactions</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills" class="relative px-6 md:px-10 py-32 border-t border-border/40 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal mb-20">
+        <div class="eyebrow mb-4">04 — Toolkit</div>
+        <h2 class="font-serif text-5xl md:text-7xl tracking-tightest leading-none">
+          What I reach
+          <br />
+          <span class="italic text-accent">for every day.</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border/40 rounded-2xl overflow-hidden border border-border/40">
+
+        <div class="reveal bg-bg p-8 md:p-10 hover:bg-surface transition-colors duration-300">
+          <div class="flex items-baseline justify-between mb-6"><h3 class="font-serif text-xl text-text-primary">Languages &amp; Core</h3><span class="font-mono text-xs text-text-muted">01</span></div>
+          <ul class="space-y-2">
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Java</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>SQL</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>JavaScript</li>
+          </ul>
+        </div>
+
+        <div class="reveal bg-bg p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--reveal-delay:0.05s">
+          <div class="flex items-baseline justify-between mb-6"><h3 class="font-serif text-xl text-text-primary">Frameworks</h3><span class="font-mono text-xs text-text-muted">02</span></div>
+          <ul class="space-y-2">
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Spring Boot</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Spring 6</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Spring Cloud</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Spring AI</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Hibernate / JPA</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Flowable BPM</li>
+          </ul>
+        </div>
+
+        <div class="reveal bg-bg p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--reveal-delay:0.1s">
+          <div class="flex items-baseline justify-between mb-6"><h3 class="font-serif text-xl text-text-primary">Data &amp; APIs</h3><span class="font-mono text-xs text-text-muted">03</span></div>
+          <ul class="space-y-2">
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>REST APIs</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Spring Data JPA</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>MySQL</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>PostgreSQL</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>NoSQL</li>
+          </ul>
+        </div>
+
+        <div class="reveal bg-bg p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--reveal-delay:0.15s">
+          <div class="flex items-baseline justify-between mb-6"><h3 class="font-serif text-xl text-text-primary">Testing &amp; Quality</h3><span class="font-mono text-xs text-text-muted">04</span></div>
+          <ul class="space-y-2">
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>JUnit 5</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Mockito</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Integration Testing</li>
+          </ul>
+        </div>
+
+        <div class="reveal bg-bg p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--reveal-delay:0.2s">
+          <div class="flex items-baseline justify-between mb-6"><h3 class="font-serif text-xl text-text-primary">Architecture</h3><span class="font-mono text-xs text-text-muted">05</span></div>
+          <ul class="space-y-2">
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Microservices</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>REST API Design</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>System Design</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Event-driven</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>PIAM Security</li>
+          </ul>
+        </div>
+
+        <div class="reveal bg-bg p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--reveal-delay:0.25s">
+          <div class="flex items-baseline justify-between mb-6"><h3 class="font-serif text-xl text-text-primary">Integrations</h3><span class="font-mono text-xs text-text-muted">06</span></div>
+          <ul class="space-y-2">
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Lenel</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Genetec</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>ProWatch</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>CCURE</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>OpenPath</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Azure AD</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>EverBridge</li>
+          </ul>
+        </div>
+
+        <div class="reveal bg-bg p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--reveal-delay:0.3s">
+          <div class="flex items-baseline justify-between mb-6"><h3 class="font-serif text-xl text-text-primary">DevOps &amp; Tooling</h3><span class="font-mono text-xs text-text-muted">07</span></div>
+          <ul class="space-y-2">
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Docker</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Git / GitHub</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Maven</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Postman</li>
+          </ul>
+        </div>
+
+        <div class="reveal bg-bg p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--reveal-delay:0.35s">
+          <div class="flex items-baseline justify-between mb-6"><h3 class="font-serif text-xl text-text-primary">AI Tools &amp; Productivity</h3><span class="font-mono text-xs text-text-muted">08</span></div>
+          <ul class="space-y-2">
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>OpenAI APIs</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Claude</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Claude Code</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Cursor</li>
+            <li class="text-text-secondary flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-accent"></span>Bolt</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="mt-24 relative">
+      <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-bg to-transparent z-10 pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-bg to-transparent z-10 pointer-events-none"></div>
+      <div class="overflow-hidden whitespace-nowrap">
+        <div class="marquee-track inline-flex gap-12 font-serif text-5xl md:text-7xl text-text-muted">
+          <span class="inline-flex items-center gap-12">Java<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Spring Boot<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Flowable BPM<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Microservices<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">REST APIs<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Hibernate<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">JPA<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">PACS<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">MySQL<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Docker<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Spring AI<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Git<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Agile<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">AI Tools<span class="text-accent">✦</span></span>
+          <!-- duplicate for seamless loop -->
+          <span class="inline-flex items-center gap-12">Java<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Spring Boot<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Flowable BPM<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Microservices<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">REST APIs<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Hibernate<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">JPA<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">PACS<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">MySQL<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Docker<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Spring AI<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Git<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">Agile<span class="text-accent">✦</span></span>
+          <span class="inline-flex items-center gap-12">AI Tools<span class="text-accent">✦</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="relative px-6 md:px-10 py-32 border-t border-border/40 overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-accent/5 blur-[150px] pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10 text-center">
+      <div class="reveal">
+        <div class="eyebrow mb-6">05 — Get in touch</div>
+        <h2 class="font-serif text-6xl md:text-9xl tracking-tightest leading-[0.9] mb-8">
+          Let's build
+          <br />
+          <span class="italic text-accent accent-glow">something solid.</span>
+        </h2>
+        <p class="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
+          I'm open to backend and full-stack roles where I can ship real systems
+          alongside thoughtful teammates. If that sounds like you, I'd love to
+          talk.
+        </p>
+        <a href="mailto:vinaykumar.thoutam6@gmail.com"
+           class="group inline-flex items-center gap-3 bg-accent text-bg font-medium text-lg px-8 py-4 rounded-full hover:bg-accent-bright transition-all">
+          Send me an email
+          <svg class="w-5 h-5 group-hover:rotate-45 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border/40 rounded-2xl overflow-hidden border border-border/40 mt-20 text-left" style="--reveal-delay:0.2s">
+        <a href="mailto:vinaykumar.thoutam6@gmail.com" class="block">
+          <div class="bg-bg hover:bg-surface transition-colors p-6 h-full group">
+            <svg class="w-5 h-5 text-accent mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-2">Email</div>
+            <div class="text-text-primary text-sm break-words group-hover:text-accent transition-colors">vinaykumar.thoutam6@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+917989382917" class="block">
+          <div class="bg-bg hover:bg-surface transition-colors p-6 h-full group">
+            <svg class="w-5 h-5 text-accent mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-2">Phone</div>
+            <div class="text-text-primary text-sm break-words group-hover:text-accent transition-colors">+91 7989382917</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/vinaykumar-thoutam-06b450283/" target="_blank" rel="noopener noreferrer" class="block">
+          <div class="bg-bg hover:bg-surface transition-colors p-6 h-full group">
+            <svg class="w-5 h-5 text-accent mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-2">LinkedIn</div>
+            <div class="text-text-primary text-sm break-words group-hover:text-accent transition-colors">vinaykumar-thoutam</div>
+          </div>
+        </a>
+        <div>
+          <div class="bg-bg hover:bg-surface transition-colors p-6 h-full group">
+            <svg class="w-5 h-5 text-accent mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <div class="font-mono text-xs uppercase tracking-widest text-text-muted mb-2">Based in</div>
+            <div class="text-text-primary text-sm break-words group-hover:text-accent transition-colors">Hyderabad, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="relative px-6 md:px-10 py-10 border-t border-border/40">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm text-text-muted">
+      <div class="font-mono">© <span id="year"></span> Vinay Kumar Thoutam — Built with Next.js</div>
+      <div class="flex items-center gap-6 font-mono">
+        <a href="https://www.linkedin.com/in/vinaykumar-thoutam-06b450283/" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">LinkedIn</a>
+        <a href="mailto:vinaykumar.thoutam6@gmail.com" class="hover:text-accent transition-colors">Email</a>
+        <a href="#top" class="hover:text-accent transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Navbar scroll state (replaces useState/useEffect)
+  (function () {
+    var nav = document.getElementById("navbar");
+    function onScroll() {
+      if (window.scrollY > 40) {
+        nav.classList.add("backdrop-blur-xl", "bg-bg/70", "border-b", "border-border/60");
+        nav.classList.remove("bg-transparent");
+      } else {
+        nav.classList.remove("backdrop-blur-xl", "bg-bg/70", "border-b", "border-border/60");
+        nav.classList.add("bg-transparent");
+      }
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  })();
+
+  // Scroll-reveal (replaces framer-motion whileInView)
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -80px 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
